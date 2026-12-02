@@ -43,6 +43,22 @@
     ::-webkit-scrollbar-track { background: #1f2937; }
     ::-webkit-scrollbar-thumb { background: #4b5563; border-radius: 4px; }
     ::-webkit-scrollbar-thumb:hover { background: #E50914; }
+	/* Carrusel de patrocinadores */
+	.sponsors-track {
+	  display: flex;
+	  align-items: center;
+	  gap: 1rem;
+	  overflow-x: auto;
+	  scroll-snap-type: x proximity;
+	  scrollbar-width: none;
+	  -webkit-overflow-scrolling: touch;
+	  padding: .5rem 0;
+	}
+	.sponsors-track::-webkit-scrollbar { display: none; }
+	.sponsors-track > * { flex: 0 0 auto; scroll-snap-align: center; }
+	/* Centrado cuando caben todos; si no caben, se desplaza con normalidad */
+	.sponsors-track > :first-child { margin-left: auto; }
+	.sponsors-track > :last-child { margin-right: auto; }
   </style>
 </head>
 <body class="bg-[#374151] text-black antialiased selection:bg-[#E50914] selection:text-black">
@@ -193,7 +209,13 @@
   <section id="patrocinadores" class="hidden py-8 sm:py-10 bg-white border-t border-slate-600/60" aria-labelledby="sponsorsTitle">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
       <h2 id="sponsorsTitle" class="text-[11px] font-bold uppercase tracking-[0.25em] text-slate-400 mb-6" data-i18n="sponsors.title">Con el apoyo de nuestros patrocinadores/colaboradores</h2>
-      <div id="sponsorsBox" class="space-y-6"></div>
+      <div class="relative">
+		  <button id="sponsorsPrev" type="button" aria-label="Anterior"
+			class="hidden absolute left-0 top-1/2 -translate-y-1/2 z-10 w-9 h-9 sm:w-10 sm:h-10 items-center justify-center rounded-full bg-white border border-slate-300 shadow-md text-slate-700 text-xl font-bold hover:border-[#E50914] hover:text-[#E50914] transition-colors">‹</button>
+		  <div id="sponsorsBox" class="sponsors-track mx-0 sm:mx-12"></div>
+		  <button id="sponsorsNext" type="button" aria-label="Siguiente"
+			class="hidden absolute right-0 top-1/2 -translate-y-1/2 z-10 w-9 h-9 sm:w-10 sm:h-10 items-center justify-center rounded-full bg-white border border-slate-300 shadow-md text-slate-700 text-xl font-bold hover:border-[#E50914] hover:text-[#E50914] transition-colors">›</button>
+	  </div>
     </div>
   </section>
   
@@ -1161,43 +1183,81 @@
     // el resto en una fila más pequeña y en gris (recuperan el color al pasar el ratón).
     // Si un logo falta o no carga, se muestra el nombre del patrocinador como texto.
     function renderSponsors() {
-      const section = document.getElementById('patrocinadores');
-      const all = (Array.isArray(siteData.patrocinadores) ? siteData.patrocinadores : [])
-        .filter(p => p && (p.nombre || p.logo));
-      if (!all.length) { section.classList.add('hidden'); return; }
+	  const section = document.getElementById('patrocinadores');
+	  const all = (Array.isArray(siteData.patrocinadores) ? siteData.patrocinadores : [])
+		.filter(p => p && (p.nombre || p.logo));
+	  if (!all.length) { section.classList.add('hidden'); return; }
 
-      const isMain = p => p.destacado === true || p.destacado === 'true';
-      const textCls = main => 'font-display tracking-wide whitespace-nowrap ' +
-        (main ? 'text-2xl sm:text-3xl text-slate-800' : 'text-xl sm:text-2xl text-slate-500');
+	  const isMain = p => p.destacado === true || p.destacado === 'true';
+	  const textCls = main => 'font-display tracking-wide whitespace-nowrap ' +
+		(main ? 'text-2xl sm:text-3xl text-slate-800' : 'text-xl sm:text-2xl text-slate-500');
 
-      const tile = (p, main) => {
-        const name = p.nombre || '';
-        const inner = p.logo
-          ? `<img src="${esc(p.logo)}" alt="${esc(name)}" loading="lazy" data-main="${main ? '1' : ''}" class="${main ? 'h-20 sm:h-24' : 'h-8 sm:h-10'} w-auto max-w-[8rem] sm:max-w-[10rem] object-contain">`
-          : `<span class="${textCls(main)}">${esc(name)}</span>`;
-        const cls = main
-          ? 'flex items-center justify-center h-28 sm:h-36 px-4 sm:px-8 rounded-2xl border border-slate-200 bg-white shadow-sm hover:shadow-md hover:border-[#E50914]/40 transition-all'
-          : 'flex items-center justify-center opacity-70 grayscale hover:opacity-100 hover:grayscale-0 transition-all';
-        return p.enlace
-          ? `<a href="${esc(p.enlace)}" target="_blank" rel="noopener noreferrer" title="${esc(name)}" class="${cls}">${inner}</a>`
-          : `<div class="${cls}">${inner}</div>`;
-      };
-      const row = (list, main, gap) => list.length
-        ? `<div class="flex flex-wrap items-center justify-center ${gap}">${list.map(p => tile(p, main)).join('')}</div>` : '';
+	  const tile = (p, main) => {
+		const name = p.nombre || '';
+		const inner = p.logo
+		  ? `<img src="${esc(p.logo)}" alt="${esc(name)}" loading="lazy" data-main="${main ? '1' : ''}" class="${main ? 'h-20 sm:h-24' : 'h-8 sm:h-10'} w-auto max-w-[8rem] sm:max-w-[10rem] object-contain">`
+		  : `<span class="${textCls(main)}">${esc(name)}</span>`;
+		const cls = main
+		  ? 'flex items-center justify-center h-28 sm:h-36 px-4 sm:px-8 rounded-2xl border border-slate-200 bg-white shadow-sm hover:shadow-md hover:border-[#E50914]/40 transition-all'
+		  : 'flex items-center justify-center px-3 sm:px-5 opacity-70 grayscale hover:opacity-100 hover:grayscale-0 transition-all';
+		return p.enlace
+		  ? `<a href="${esc(p.enlace)}" target="_blank" rel="noopener noreferrer" title="${esc(name)}" class="${cls}">${inner}</a>`
+		  : `<div class="${cls}">${inner}</div>`;
+	  };
 
-      const box = document.getElementById('sponsorsBox');
-      box.innerHTML =
-        row(all.filter(isMain), true, 'gap-4 sm:gap-6') +
-        row(all.filter(p => !isMain(p)), false, 'gap-x-8 sm:gap-x-12 gap-y-4');
+	  // Destacados primero, luego el resto, todo en una única pista horizontal
+	  const box = document.getElementById('sponsorsBox');
+	  box.innerHTML =
+		all.filter(isMain).map(p => tile(p, true)).join('') +
+		all.filter(p => !isMain(p)).map(p => tile(p, false)).join('');
 
-      box.querySelectorAll('img').forEach(img => img.addEventListener('error', () => {
-        const span = document.createElement('span');
-        span.className = textCls(!!img.dataset.main);
-        span.textContent = img.alt;
-        img.replaceWith(span);
-      }));
-      section.classList.remove('hidden');
-    }
+	  const prev = document.getElementById('sponsorsPrev');
+	  const next = document.getElementById('sponsorsNext');
+
+	  // Muestra las flechas solo si hay desbordamiento y desactiva la del extremo alcanzado
+	  const updateArrows = () => {
+		const overflow = box.scrollWidth > box.clientWidth + 2;
+		[prev, next].forEach(b => {
+		  b.classList.toggle('hidden', !overflow);
+		  b.classList.toggle('flex', overflow);
+		});
+		if (!overflow) return;
+		const atStart = box.scrollLeft <= 2;
+		const atEnd = box.scrollLeft + box.clientWidth >= box.scrollWidth - 2;
+		prev.style.opacity = atStart ? '.35' : '1';
+		prev.disabled = atStart;
+		next.style.opacity = atEnd ? '.35' : '1';
+		next.disabled = atEnd;
+	  };
+
+	  const scrollByPage = dir =>
+		box.scrollBy({ left: dir * box.clientWidth * 0.8, behavior: 'smooth' });
+	  prev.onclick = () => scrollByPage(-1);
+	  next.onclick = () => scrollByPage(1);
+	  box.onscroll = updateArrows;
+	  if (!window._sponsorsResizeBound) {
+		window._sponsorsResizeBound = true;
+		window.addEventListener('resize', () => {
+		  const b = document.getElementById('sponsorsBox');
+		  if (b && b.onscroll) b.onscroll();
+		});
+	  }
+
+	  box.querySelectorAll('img').forEach(img => {
+		img.addEventListener('load', updateArrows);   // al cargar cada logo cambia el ancho total
+		img.addEventListener('error', () => {
+		  const span = document.createElement('span');
+		  span.className = textCls(!!img.dataset.main);
+		  span.textContent = img.alt;
+		  img.replaceWith(span);
+		  updateArrows();
+		});
+	  });
+
+	  section.classList.remove('hidden');
+	  box.scrollLeft = 0;
+	  updateArrows();
+	}
 
     // Pinta las secciones dinámicas; si una falla, las demás siguen funcionando
     function renderDynamic() {
