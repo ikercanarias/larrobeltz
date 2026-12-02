@@ -190,12 +190,16 @@
   </section>
 
   <!-- PATROCINADORES: franja de logos. Se rellena desde "patrocinadores" en data/temporada.json; si no hay ninguno, la franja no se muestra. -->
-  <section id="patrocinadores" class="hidden py-8 sm:py-10 bg-white border-t border-slate-600/60" aria-labelledby="sponsorsTitle">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-      <h2 id="sponsorsTitle" class="text-[11px] font-bold uppercase tracking-[0.25em] text-slate-400 mb-6" data-i18n="sponsors.title">Con el apoyo de nuestros patrocinadores/colaboradores</h2>
-      <div id="sponsorsBox" class="space-y-6"></div>
-    </div>
-  </section>
+  <section id="patrocinadores" class="hidden py-5 sm:py-6 bg-white border-t border-slate-600/60" aria-labelledby="sponsorsTitle">
+	<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+	<h2 id="sponsorsTitle" class="text-[11px] font-bold uppercase tracking-[0.25em] text-slate-400 mb-3" data-i18n="sponsors.title">Con el apoyo de nuestros patrocinadores/colaboradores</h2>
+	<div class="flex items-center gap-2">
+		<button id="sponsorsPrev" type="button" onclick="scrollSponsors(-1)" aria-label="Patrocinadores anteriores" class="shrink-0 flex h-10 w-10 items-center justify-center rounded-full border border-slate-300 bg-white text-slate-700 shadow-sm transition hover:border-[#E50914] hover:text-[#E50914]">←</button>
+		<div id="sponsorsBox" class="sponsors-viewport flex-1 overflow-x-auto scroll-smooth" role="region" aria-label="Lista de patrocinadores" tabindex="0"></div>
+			<button id="sponsorsNext" type="button" onclick="scrollSponsors(1)" aria-label="Siguientes patrocinadores" class="shrink-0 flex h-10 w-10 items-center justify-center rounded-full border border-slate-300 bg-white text-slate-700 shadow-sm transition hover:border-[#E50914] hover:text-[#E50914]">→</button>
+		</div>
+	</div>
+   </section>
   
   <!-- 01 FILOSOFÍA DEL CLUB (Gris grafito #2F3642, compacto) -->
   <section id="filosofia" class="py-10 sm:py-12 bg-[#f1f0ed] border-b border-slate-600/60 relative">
