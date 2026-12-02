@@ -1175,44 +1175,99 @@
     // Franja de patrocinadores: los marcados como "destacado" van primero, más grandes y a todo color;
     // el resto en una fila más pequeña y en gris (recuperan el color al pasar el ratón).
     // Si un logo falta o no carga, se muestra el nombre del patrocinador como texto.
-    function renderSponsors() {
-      const section = document.getElementById('patrocinadores');
-      const all = (Array.isArray(siteData.patrocinadores) ? siteData.patrocinadores : [])
-        .filter(p => p && (p.nombre || p.logo));
-      if (!all.length) { section.classList.add('hidden'); return; }
+    function scrollSponsors(direction) {
+  const box = document.getElementById('sponsorsBox');
+  if (!box) return;
 
-      const isMain = p => p.destacado === true || p.destacado === 'true';
-      const textCls = main => 'font-display tracking-wide whitespace-nowrap ' +
-        (main ? 'text-2xl sm:text-3xl text-slate-800' : 'text-xl sm:text-2xl text-slate-500');
+  box.scrollBy({
+    left: direction * Math.min(260, box.clientWidth * 0.75),
+    behavior: 'smooth'
+  });
+}
 
-      const tile = (p, main) => {
-        const name = p.nombre || '';
-        const inner = p.logo
-          ? `<img src="${esc(p.logo)}" alt="${esc(name)}" loading="lazy" data-main="${main ? '1' : ''}" class="${main ? 'h-20 sm:h-24' : 'h-8 sm:h-10'} w-auto max-w-[8rem] sm:max-w-[10rem] object-contain">`
-          : `<span class="${textCls(main)}">${esc(name)}</span>`;
-        const cls = main
-          ? 'flex items-center justify-center h-28 sm:h-36 px-4 sm:px-8 rounded-2xl border border-slate-200 bg-white shadow-sm hover:shadow-md hover:border-[#E50914]/40 transition-all'
-          : 'flex items-center justify-center opacity-70 grayscale hover:opacity-100 hover:grayscale-0 transition-all';
-        return p.enlace
-          ? `<a href="${esc(p.enlace)}" target="_blank" rel="noopener noreferrer" title="${esc(name)}" class="${cls}">${inner}</a>`
-          : `<div class="${cls}">${inner}</div>`;
-      };
-      const row = (list, main, gap) => list.length
-        ? `<div class="flex flex-wrap items-center justify-center ${gap}">${list.map(p => tile(p, main)).join('')}</div>` : '';
+function updateSponsorsButtons() {
+  const box = document.getElementBy.getElementById('sponsorsBox');
+  const prev = document.getElementById('sponsorsPrev');
+  const next = document.getElementById('sponsorsNext');
 
-      const box = document.getElementById('sponsorsBox');
-      box.innerHTML =
-        row(all.filter(isMain), true, 'gap-4 sm:gap-6') +
-        row(all.filter(p => !isMain(p)), false, 'gap-x-8 sm:gap-x-12 gap-y-4');
+  if (!box || !prev || !next) return;
 
-      box.querySelectorAll('img').forEach(img => img.addEventListener('error', () => {
-        const span = document.createElement('span');
-        span.className = textCls(!!img.dataset.main);
-        span.textContent = img.alt;
-        img.replaceWith(span);
-      }));
-      section.classList.remove('hidden');
-    }
+  prev.disabled = box.scrollLeft <= 2;
+  next.disabled =
+    box.scrollLeft + box.clientWidth >= box.scrollWidth - 2;
+}
+
+function renderSponsors() {
+  const section = document.getElementById('patrocinadores');
+  const box = document.getElementById('sponsorsBox');
+
+  const all = (Array.isArray(siteData.patrocinadores)
+    ? siteData.patrocinadores
+    : []
+  ).filter(p => p && (p.nombre || p.logo));
+
+  if (!all.length) {
+    section.classList.add('hidden');
+    return;
+  }
+
+  const ordered = [
+    ...all.filter(p => p.destacado === true || p.destacado === 'true'),
+    ...all.filter(p => p.destacado !== true && p.destacado !== 'true')
+  ];
+
+  box.innerHTML = ordered.map(p => {
+    const name = p.nombre || '';
+    const main = p.destacado === true || p.destacado === 'true';
+
+    const content = p.logo
+      ? `<img src="${esc(p.logo)}"
+              alt="${esc(name)}"
+              data-main="${main}"
+              class="${main
+                ? 'max-h-16 sm:max-h-20 w-36 sm:w-44'
+                : 'max-h-12 sm:max-h-14 w-28 sm:w-36'}
+              object-contain grayscale transition duration-200 hover:grayscale-0">`
+      : `<span class="${main
+          ? 'text-xl sm:text-2xl text-slate-800'
+          : 'text-lg sm:text-xl text-slate-500'}
+          font-display whitespace-nowrap">${esc(name)}</span>`;
+
+    const tile = `
+      <div class="${main
+        ? 'h-24 sm:h-28'
+        : 'h-20 sm:h-24'}
+        w-[150px] sm:w-[180px]
+        shrink-0 flex items-center justify-center
+        px-3 border-r border-slate-100 last:border-r-0">
+        ${content}
+      </div>`;
+
+    return p.enlace
+      ? `<a href="${esc(p.enlace)}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="block"
+            aria-label="${esc(name)}">${tile}</a>`
+      : tile;
+  }).join('');
+
+  box.querySelectorAll('img').forEach(img => {
+    img.addEventListener('error', () => {
+      const fallback = document.createElement('span');
+      fallback.className = 'font-display whitespace-nowrap text-slate-500';
+      fallback.textContent = img.alt;
+      img.replaceWith(fallback);
+    });
+  });
+
+  box.onscroll = updateSponsorsButtons;
+  window.addEventListener('resize', updateSponsorsButtons);
+
+  section.classList.remove('hidden');
+  box.scrollLeft = 0;
+  updateSponsorsButtons();
+}
 
     // Pinta las secciones dinámicas; si una falla, las demás siguen funcionando
     function renderDynamic() {
