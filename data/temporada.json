@@ -319,9 +319,9 @@
       "destacado": true
     },
     {
-      "nombre": "P4Q",
-      "logo": "img/patrocinadores/p4q.png",
-      "enlace": "https://www.p4q.com/es/",
+      "nombre": "BitBat",
+      "logo": "img/patrocinadores/bitbat.png",
+      "enlace": "https://www.bitbat.net/",
       "destacado": true
     },
     {
@@ -331,10 +331,40 @@
       "destacado": true
     },
     {
-      "nombre": "Eroski",
-      "logo": "img/patrocinadores/eroski.png",
-      "enlace": "https://www.eroski.es/localizador-de-tiendas/supermercado/bizkaia/alonsotegi/eroskicity-alonsotegi/",
+      "nombre": "Bar Basteita",
+      "logo": "img/patrocinadores/bar_basteita_logo.jpg",
+      "enlace": "https://www.facebook.com/p/Bar-Basteita-100057142913016/",
       "destacado": true
-    }
+    },
+    {
+      "nombre": "Video club veo veo",
+      "logo": "img/patrocinadores/video_club_veo_veo.png",
+      "enlace": "https://www.facebook.com/videoclubalonsotegi/",
+      "destacado": true
+    },
+    {
+      "nombre": "Carnicería Pedro",
+      "logo": "img/patrocinadores/carniceria_pedro.png",
+      "enlace": "https://www.alonsotegi.eus/es-ES/Soy-de-alonsotegi/Comercio/Paginas/alimentacion_carniceria-pedro.aspx",
+      "destacado": true
+    },
+    {
+      "nombre": "Fruteria Otaola",
+      "logo": "img/patrocinadores/fruteria_otaola.png",
+      "enlace": "https://www.alonsotegi.eus/eu-ES/Alonsotegikoa-naiz/Merkataritza/Orriak/elikadura_fruteria-otaola.aspx",
+      "destacado": true
+    },
+    {
+      "nombre": "EH Bildu",
+      "logo": "img/patrocinadores/bildu.png",
+      "enlace": "https://www.facebook.com/ehbildualonsotegi/",
+      "destacado": true
+    },
+    {
+      "nombre": "EAJ-PNV",
+      "logo": "img/patrocinadores/EAJ-PNV.png",
+      "enlace": "https://www.facebook.com/eajpnvalonsotegi/",
+      "destacado": true
+    }    
   ]
 }
