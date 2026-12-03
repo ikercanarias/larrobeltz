@@ -317,10 +317,10 @@
       "nombre": "Ayuntamiento de Alonsotegi",
       "logo": "img/patrocinadores/alonsotegi.png",
       "enlace": "https://www.alonsotegi.eus/",
-      "destacado": true
+      "destacado": false
     },
     {
-      "nombre": "BitBat",
+      "nombre": "BitBat - Patrocinador destacado",
       "logo": "img/patrocinadores/bitbat.png",
       "enlace": "https://www.bitbat.net/",
       "destacado": true
@@ -329,43 +329,43 @@
       "nombre": "Bar Arake",
       "logo": "img/patrocinadores/arake.png",
       "enlace": "https://share.google/clRPC5TMxgoddMivB",
-      "destacado": true
+      "destacado": false
     },
     {
       "nombre": "Bar Basteita",
       "logo": "img/patrocinadores/bar_basteita_logo.jpg",
       "enlace": "https://www.facebook.com/p/Bar-Basteita-100057142913016/",
-      "destacado": true
+      "destacado": false
     },
     {
       "nombre": "Video club veo veo",
       "logo": "img/patrocinadores/video_club_veo_veo.png",
       "enlace": "https://www.facebook.com/videoclubalonsotegi/",
-      "destacado": true
+      "destacado": false
     },
     {
       "nombre": "Carnicería Pedro",
       "logo": "img/patrocinadores/carniceria_pedro.png",
       "enlace": "https://www.alonsotegi.eus/es-ES/Soy-de-alonsotegi/Comercio/Paginas/alimentacion_carniceria-pedro.aspx",
-      "destacado": true
+      "destacado": false
     },
     {
       "nombre": "Fruteria Otaola",
       "logo": "img/patrocinadores/fruteria_otaola.png",
       "enlace": "https://www.alonsotegi.eus/eu-ES/Alonsotegikoa-naiz/Merkataritza/Orriak/elikadura_fruteria-otaola.aspx",
-      "destacado": true
+      "destacado": false
     },
     {
       "nombre": "EH Bildu",
       "logo": "img/patrocinadores/bildu.png",
       "enlace": "https://www.facebook.com/ehbildualonsotegi/",
-      "destacado": true
+      "destacado": false
     },
     {
       "nombre": "EAJ-PNV",
       "logo": "img/patrocinadores/EAJ-PNV.png",
       "enlace": "https://www.facebook.com/eajpnvalonsotegi/",
-      "destacado": true
+      "destacado": false
     }    
   ]
 }
