@@ -52,13 +52,35 @@
 	  scroll-snap-type: x proximity;
 	  scrollbar-width: none;
 	  -webkit-overflow-scrolling: touch;
-	  padding: .5rem 0;
+	  padding: 1.5rem .75rem;
 	}
 	.sponsors-track::-webkit-scrollbar { display: none; }
 	.sponsors-track > * { flex: 0 0 auto; scroll-snap-align: center; }
 	/* Centrado cuando caben todos; si no caben, se desplaza con normalidad */
 	.sponsors-track > :first-child { margin-left: auto; }
 	.sponsors-track > :last-child { margin-right: auto; }
+	/* Patrocinador destacado */
+	.sponsor-featured {
+	  box-shadow:
+		0 0 0 1px rgba(229, 9, 20, .25),
+		0 0 14px rgba(229, 9, 20, .40),
+		0 0 34px rgba(229, 9, 20, .20);
+	  animation: sponsorGlow 3s ease-in-out infinite;
+	}
+	.sponsor-featured:hover {
+	  transform: scale(1.04);
+	  box-shadow:
+		0 0 0 1px rgba(229, 9, 20, .45),
+		0 0 22px rgba(229, 9, 20, .60),
+		0 0 48px rgba(229, 9, 20, .30);
+	}
+	@keyframes sponsorGlow {
+	  0%, 100% { box-shadow: 0 0 0 1px rgba(229,9,20,.25), 0 0 12px rgba(229,9,20,.30), 0 0 28px rgba(229,9,20,.15); }
+	  50%      { box-shadow: 0 0 0 1px rgba(229,9,20,.40), 0 0 20px rgba(229,9,20,.55), 0 0 44px rgba(229,9,20,.28); }
+	}
+	@media (prefers-reduced-motion: reduce) {
+	  .sponsor-featured { animation: none; }
+	}
   </style>
 </head>
 <body class="bg-[#374151] text-black antialiased selection:bg-[#E50914] selection:text-black">
@@ -470,33 +492,33 @@
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
         <div class="bg-[#1F2937] border border-slate-500/60 p-5 rounded-xl shadow-sm">
-          <span class="font-display text-2xl font-bold text-slate-400">01 - NORMAS</span>
+          <span class="font-display text-2xl font-bold text-slate-400" data-i18n="rules.title01">01 - NORMAS</span>
           <h3 class="text-sm sm:text-base font-bold text-white mb-3" data-i18n="rules.c1.t">EN LOS ENTRENAMIENTOS</h3>
           <ul class="space-y-2 text-xs text-white">
-            <li>✓ Puntualidad: estar 10 minutos antes en pista listos para calentar.</li>
-            <li>✓ Asistir siempre con la ropa deportiva oficial del club y zapatillas adecuadas.</li>
-            <li>✓ Cuidar el material común (balones, conos) y las instalaciones del frontón.</li>
-            <li>✓ Actitud positiva, escucha activa al entrenador/a y afán de superación.</li>
+            <li data-i18n="rules.puntualidad">✓ Puntualidad: estar 5 minutos antes en pista listos para calentar.</li>
+            <li data-i18n="rules.ropa">✓ Asistir siempre con la ropa deportiva oficial del club y zapatillas adecuadas.</li>
+            <li data-i18n="rules.material">✓ Cuidar el material común (balones, conos) y las instalaciones del frontón.</li>
+            <li data-i18n="rules.actitud">✓ Actitud positiva, escucha activa al entrenador/a y afán de superación.</li>
           </ul>
         </div>
         <div class="bg-[#1F2937] border border-slate-500/60 p-5 rounded-xl shadow-sm">
-          <span class="font-display text-2xl font-bold text-slate-400">02 - NORMAS</span>
+          <span class="font-display text-2xl font-bold text-slate-400" data-i18n="rules.title02">02 - NORMAS</span>
           <h3 class="text-sm sm:text-base font-bold text-white mb-3" data-i18n="rules.c2.t">EN LOS PARTIDOS</h3>
           <ul class="space-y-2 text-xs text-white">
-            <li>✓ Puntualidad estricta en las convocatorias para partidos en casa y desplazamientos.</li>
-            <li>✓ Respeto absoluto a todas las personas: árbitros, mesa, rivales y compañeros/as.</li>
-            <li>✓ Cuidado ejemplar de vestuarios locales y visitantes: los dejamos impecables.</li>
-            <li>✓ Saber ganar con humildad y perder con deportividad y cabeza alta.</li>
+            <li data-i18n="rules.puntualidadPartidos">✓ Puntualidad estricta en las convocatorias para los partidos.</li>
+            <li data-i18n="rules.respeto">✓ Respeto absoluto a todas las personas: árbitros, mesa, rivales y compañeros/as.</li>
+            <li data-i18n="rules.vestuarios">✓ Cuidado ejemplar de vestuarios locales y visitantes: los dejamos impecables.</li>
+            <li data-i18n="rules.deportividad">✓ Saber ganar con humildad y perder con deportividad y cabeza alta.</li>
           </ul>
         </div>
         <div class="bg-[#1F2937] border border-slate-500/60 p-5 rounded-xl shadow-sm">
-          <span class="font-display text-2xl font-bold text-slate-400">03 - NORMAS</span>
+          <span class="font-display text-2xl font-bold text-slate-400" data-i18n="rules.title03">03 - NORMAS</span>
           <h3 class="text-sm sm:text-base font-bold text-white mb-3" data-i18n="rules.c3.t">EN LA GRADA</h3>
           <ul class="space-y-2 text-xs text-white">
-            <li>✓ La grada es para animar y arropar al equipo, nunca para juzgar arbitrajes ni rivales.</li>
-            <li>✓ Cero insultos, descalificaciones o comentarios despectivos hacia nadie.</li>
-            <li>✓ Los aitas, amas y familiares somos el mayor ejemplo cívico para nuestros txikis.</li>
-            <li>✓ Aplaude el esfuerzo y las buenas jugadas de ambos equipos.</li>
+            <li data-i18n="rules.grada">✓ La grada es para animar y arropar al equipo, nunca para juzgar arbitrajes ni rivales.</li>
+            <li data-i18n="rules.insultos">✓ Cero insultos, descalificaciones o comentarios despectivos hacia nadie.</li>
+            <li data-i18n="rules.ejemplo">✓ Los aitas, amas y familiares somos el mayor ejemplo cívico para nuestros txikis.</li>
+            <li data-i18n="rules.aplaude">✓ Aplaude el esfuerzo y las buenas jugadas de ambos equipos.</li>
           </ul>
         </div>
       </div>
@@ -790,9 +812,24 @@
         'rules.title1': 'COMPETIMOS',
         'rules.title2': 'CON RESPETO',
         'rules.lead': 'La mejor afición también juega su partido. Estos compromisos garantizan el orgullo de vestir nuestra camiseta.',
+		'rules.title01': '01 - NORMAS',
+		'rules.title02': '02 - NORMAS',
+		'rules.title03': '03 - NORMAS',
         'rules.c1.t': 'ENTRENAMIENTOS',
         'rules.c2.t': 'PARTIDOS',
         'rules.c3.t': 'EN LA GRADA',
+		'rules.puntualidad': '✓ Puntualidad: estar 5 minutos antes en pista listos para calentar.',
+		'rules.ropa': '✓ Asistir siempre con la ropa deportiva oficial del club y zapatillas adecuadas.',
+		'rules.material': '✓ Cuidar el material común (balones, conos) y las instalaciones del frontón.',
+		'rules.actitud': '✓ Actitud positiva, escucha activa al entrenador/a y afán de superación.',
+		'rules.puntualidadPartidos': '✓ Puntualidad estricta en las convocatorias para los partidos.',
+		'rules.respeto': '✓ Respeto absoluto a todas las personas: árbitros, mesa, rivales y compañeros/as.',
+		'rules.vestuarios': '✓ Cuidado ejemplar de vestuarios locales y visitantes: los dejamos impecables.',
+		'rules.deportividad': '✓ Saber ganar con humildad y perder con deportividad y cabeza alta.',
+		'rules.grada': '✓ La grada es para animar y arropar al equipo, nunca para juzgar arbitrajes ni rivales.',
+		'rules.insultos': '✓ Cero insultos, descalificaciones o comentarios despectivos hacia nadie.',
+		'rules.ejemplo': '✓ Los aitas, amas y familiares somos el mayor ejemplo cívico para nuestros txikis.',
+		'rules.aplaude': '✓ Aplaude el esfuerzo y las buenas jugadas de ambos equipos.',		
         'news.num': '07 / NOVEDADES',
         'news.title': 'LO ÚLTIMO DEL CLUB.',
         'news.subtitle': 'Actualidad y comunicados oficiales de Larrobeltz Saskibaloi Taldea.',
@@ -912,9 +949,24 @@
         'rules.title1': 'ERRESPETUZ',
         'rules.title2': 'LEHIATZEN GARA',
         'rules.lead': 'Zaletu onenek ere beren partida jokatzen dute. Konpromiso hauek gure elastikoa harro janztea bermatzen dute.',
+		'rules.title01': '01 - ARAUAK',
+		'rules.title02': '02 - ARAUAK',
+		'rules.title03': '03 - ARAUAK',
         'rules.c1.t': 'ENTRENAMENDUETAN',
         'rules.c2.t': 'PARTIDETAN',
         'rules.c3.t': 'HARMAILEAN',
+		'rules.puntualidad': '✓ Puntualtasuna: 5 minutu lehenago pistan egotea berotzeko prest.',
+		'rules.ropa': '✓ Klubeko kirol-arropa ofizialarekin eta zapatila egokiekin joatea.',
+		'rules.material': '✓Pilotalekuko material komuna (baloiak, konoak) eta instalazioak zaintzea.',
+		'rules.actitud': '✓ Jarrera positiboa, entrenatzaileari aktiboki entzutea eta hobetzeko grina.',
+		'rules.puntualidadPartidos': '✓ Puntualtasun zorrotza alderdientzako deialdietan.',
+		'rules.respeto': '✓ Pertsona guztiak erabat errespetatzea: arbitroak, mahaia, aurkariak eta lankideak.',
+		'rules.vestuarios': '✓ Tokiko aldagelen eta bisitarien zaintza eredugarria: akatsik gabe uzten ditugu.',
+		'rules.deportividad': '✓ Umiltasunez irabazten jakitea eta kiroltasunez eta buru altuarekin galtzen jakitea.',
+		'rules.grada': '✓ Taldea animatzeko eta babesteko da harmaila, inoiz ez arbitrajeak eta aurkariak epaitzeko.',
+		'rules.insultos': '✓ Inori irainik, deskalifikaziorik edo mespretxuzko iruzkinik ez egitea.',
+		'rules.ejemplo': '✓ Gurasoak eta senideok gara gure txikientzako eredu zibikorik handiena.',
+		'rules.aplaude': '✓ Bi taldeen ahalegina eta jokaldi onak txalotu ditu.',
         'news.num': '07 / BERRIKUNTZAK',
         'news.title': 'KLUBAREN AZKENAK.',
         'news.subtitle': 'Larrobeltz Saskibaloi Taldearen albisteak eta ohar ofizialak.',
@@ -1184,17 +1236,17 @@
 	  if (!all.length) { section.classList.add('hidden'); return; }
 
 	  const isMain = p => p.destacado === true || p.destacado === 'true';
-	  const textCls = main => 'font-display tracking-wide whitespace-nowrap ' +
-		(main ? 'text-2xl sm:text-3xl text-slate-800' : 'text-xl sm:text-2xl text-slate-500');
+	  const textCls = () => 'font-display tracking-wide whitespace-nowrap text-2xl sm:text-3xl text-slate-800';
 
-	  const tile = (p, main) => {
+	  const tile = (p, featured) => {
 		const name = p.nombre || '';
 		const inner = p.logo
-		  ? `<img src="${esc(p.logo)}" alt="${esc(name)}" loading="lazy" data-main="${main ? '1' : ''}" class="${main ? 'h-20 sm:h-24' : 'h-8 sm:h-10'} w-auto max-w-[8rem] sm:max-w-[10rem] object-contain">`
-		  : `<span class="${textCls(main)}">${esc(name)}</span>`;
-		const cls = main
-		  ? 'flex items-center justify-center h-28 sm:h-36 px-4 sm:px-8 rounded-2xl border border-slate-200 bg-white shadow-sm hover:shadow-md hover:border-[#E50914]/40 transition-all'
-		  : 'flex items-center justify-center px-3 sm:px-5 opacity-70 grayscale hover:opacity-100 hover:grayscale-0 transition-all';
+		  ? `<img src="${esc(p.logo)}" alt="${esc(name)}" loading="lazy" class="h-20 sm:h-24 w-auto max-w-[8rem] sm:max-w-[10rem] object-contain">`
+		  : `<span class="${textCls()}">${esc(name)}</span>`;
+		const base = 'flex items-center justify-center h-28 sm:h-36 px-4 sm:px-8 rounded-2xl border-2 bg-white transition-all duration-300';
+		const cls = featured
+		  ? `${base} sponsor-featured border-[#E50914]`
+		  : `${base} border-slate-200 shadow-sm hover:shadow-md hover:border-[#E50914]/40`;
 		return p.enlace
 		  ? `<a href="${esc(p.enlace)}" target="_blank" rel="noopener noreferrer" title="${esc(name)}" class="${cls}">${inner}</a>`
 		  : `<div class="${cls}">${inner}</div>`;
@@ -1242,7 +1294,7 @@
 		img.addEventListener('load', updateArrows);   // al cargar cada logo cambia el ancho total
 		img.addEventListener('error', () => {
 		  const span = document.createElement('span');
-		  span.className = textCls(!!img.dataset.main);
+		  span.className = textCls();
 		  span.textContent = img.alt;
 		  img.replaceWith(span);
 		  updateArrows();
